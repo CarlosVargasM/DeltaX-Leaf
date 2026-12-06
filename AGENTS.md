@@ -9,3 +9,8 @@
 - No guardar tokens, contraseñas, enlaces privados de descarga ni información personal de solicitudes en GitHub. Usar secretos o variables de entorno. Verificar autorización de cada entidad usuaria y términos de redistribución; no presumir que la licencia es transferible.
 - Antes de cada entrega, comprobar cambios de licencias, registrar versión de pesos/modelo, procedencia, pruebas y controles. Prever eliminación y suspensión de uso de materiales si termina la licencia. No garantizar identificación de especies sin validación botánica. Mantener constancia de riesgos, ausencia de garantías de Meta y obligaciones de indemnidad para revisión legal.
 - Continuar los componentes independientes de credenciales sin simular que se ejecutaron modelos Meta; señalar explícitamente bloqueos y resultados sintéticos.
+
+## Estado de autorizaciones — 6 de diciembre de 2026
+- DINOv3: autorización de descarga comunicada por Meta al titular. Aún no se ha verificado descarga, integridad ni inferencia. Priorizar ViT-S/16 y ViT-B/16 como candidatos para reconocimiento de hojas y comparar rendimiento con datos botánicos; no asumir que la similitud es una probabilidad calibrada.
+- SAM 3: solicitud presentada en Hugging Face, pendiente de revisión. La aprobación habilitaría seis repositorios de la colección. No descargar pesos restringidos ni declarar integración efectiva antes de la aprobación. Preparar interfaz de segmentación intercambiable y continuar el desarrollo sin bloquear DINOv3.
+- Mantener los enlaces firmados y la evidencia personal de autorización fuera del repositorio; confirmar las licencias aplicables y resguardar los pesos autorizados en almacenamiento privado de la entidad.
