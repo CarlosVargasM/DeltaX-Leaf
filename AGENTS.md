@@ -12,5 +12,5 @@
 
 ## Estado de autorizaciones — 6 de diciembre de 2026
 - DINOv3: autorización de descarga comunicada por Meta al titular. Aún no se ha verificado descarga, integridad ni inferencia. Priorizar ViT-S/16 y ViT-B/16 como candidatos para reconocimiento de hojas y comparar rendimiento con datos botánicos; no asumir que la similitud es una probabilidad calibrada.
-- SAM 3: solicitud presentada en Hugging Face, pendiente de revisión. La aprobación habilitaría seis repositorios de la colección. No descargar pesos restringidos ni declarar integración efectiva antes de la aprobación. Preparar interfaz de segmentación intercambiable y continuar el desarrollo sin bloquear DINOv3.
+- SAM 3: acceso aprobado según confirmación del titular el 6 de diciembre de 2026. Pendiente verificar descarga autorizada, integridad e inferencia. Integrar mediante interfaz de segmentación intercambiable; verificar el alcance efectivo de los seis repositorios de la colección. No declarar ejecución real sin pruebas.
 - Mantener los enlaces firmados y la evidencia personal de autorización fuera del repositorio; confirmar las licencias aplicables y resguardar los pesos autorizados en almacenamiento privado de la entidad.
