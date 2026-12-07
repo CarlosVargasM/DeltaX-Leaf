@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeltaX | Comparación de hojas</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="leaf.mjs"></script>
+</head>
+<body data-project="Leaf">
+<main>
+<header><img class="torogoz" src="torogoz.png" alt="Torogoz DeltaX"><div class="brand">Delta<span>X</span></div><h1>Comparación de hojas</h1></header>
+<form>
+<div class="controls"><label>País<select id="country"><option>El Salvador</option><option>República Dominicana</option><option>Perú</option></select></label></div>
+<p>Fotografía una sola hoja verde completa sobre un fondo blanco uniforme. Carga referencias identificadas y fotografiadas con el mismo método.</p>
+<div class="controls"><label>Fotografía de consulta<input id="query" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+<label>Referencias identificadas<input id="references" type="file" accept="image/jpeg,image/png,image/webp" multiple required></label>
+<button>Comparar siluetas</button></div>
+</form>
+<section aria-label="Resultados">
+<output aria-live="polite">Selecciona un archivo para comenzar.</output>
+<div class="scroll"><table hidden><thead></thead><tbody></tbody></table></div>
+<p><button id="download" disabled>Exportar resultados CSV</button></p>
+</section>
+</main>
+</body>
+</html>
