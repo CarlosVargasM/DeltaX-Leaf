@@ -1,0 +1,2 @@
+# Contexto territorial Leaf
+GBIF occurrence/search por taxón, país y Polygon WKT, únicamente conteos. Prioridad Panamá. Informe Biodiversity adjunto (ecosistemas/vegetación), vínculo Field local por igualdad geométrica. No se afirma que especie sea nativa ni se identifica la fotografía con GBIF. MultiPolygon requiere adaptación futura. No modifica modelos morfológicos o wearables. Prueba de API real pendiente.
