@@ -1,0 +1,6 @@
+# DeltaX-Leaf — fuentes y límites
+- [GBIF Species API](https://techdocs.gbif.org/en/openapi/v1/species) y [Occurrence API](https://techdocs.gbif.org/en/openapi/v1/occurrence): contraste de un nombre científico ingresado, coincidencia taxonómica y registros nacionales. No se identifica una imagen por medio de esta consulta ni se infiere presencia en el cantón.
+- [Meta DINOv3](https://github.com/facebookresearch/dinov3) y [SAM 3](https://github.com/facebookresearch/sam3): licencias y requisitos en AGENTS.md y licenses/. Se recupera model_preflight.py, que inventaría pesos locales y hashes, no los descarga ni verifica inferencia. Pendiente ejecución autorizada, referencias botánicas y evaluación. 
+- [Pl@ntNet API](https://my.plantnet.org/doc/api/identify): alternativa que requiere clave, autorización y consentimiento de envío de fotos; no integrada.
+- Motor anterior de silueta verde, IoU con cuatro rotaciones; similitud geométrica no es probabilidad taxonómica. Fotos procesadas localmente. Solo la consulta textual a GBIF usa red. Los datos sensibles no se publican.
+- [Estándar territorial DeltaX](https://github.com/CarlosVargasM/DeltaX-AgroEconomy/blob/main/docs/designs/territorial-standard.json): cuatro países, territorio declarado; faltan geometría oficial y contraste local.

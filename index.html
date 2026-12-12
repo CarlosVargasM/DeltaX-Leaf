@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeltaX | Comparación de hojas</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="leaf.mjs"></script><script type="module" src="taxonomy-ui.mjs"></script><link rel="stylesheet" href="terminal.css">
+</head>
+<body data-project="Leaf">
+<main>
+<header><img class="logo" src="https://raw.githubusercontent.com/CarlosVargasM/DeltaX-AgroEconomy/main/docs/logo-oficial.webp" alt="DeltaX"><b>LEAF / IDENTIFICACIÓN BOTÁNICA</b><a id="territories" href="https://carlosvargasm.github.io/DeltaX-AgroEconomy/territories/?app=Leaf">TERRITORIOS</a></header>
+<div class="workspace"><section><h2>01 / COMPARACIÓN MORFOLÓGICA LOCAL</h2><form>
+<div class="controls"><label>País<select id="country"><option>El Salvador</option><option>República Dominicana</option><option>Perú</option><option>Panamá</option></select></label><label>Territorio / cantón<input id="territory" placeholder="Referencia declarada"></label></div><div id="countries"></div>
+<p>Fotografía una sola hoja verde completa sobre un fondo blanco uniforme. Carga referencias identificadas y fotografiadas con el mismo método.</p>
+<div class="controls"><label>Fotografía de consulta<input id="query" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+<label>Referencias identificadas<input id="references" type="file" accept="image/jpeg,image/png,image/webp" multiple required></label>
+<button>Comparar siluetas</button></div>
+</form><div id="previews"></div></section>
+<section aria-label="Resultados"><h2>02 / COINCIDENCIAS DE SILUETA</h2>
+<output aria-live="polite">Selecciona un archivo para comenzar.</output>
+<div class="scroll"><table hidden><thead></thead><tbody></tbody></table></div>
+<p><button id="download" disabled>Exportar resultados CSV</button></p>
+</section><section><h2>03 / CONTRASTE TAXONÓMICO · GBIF</h2><div class="controls"><label>Nombre científico candidato<input id="taxon" placeholder="Nombre científico propuesto"></label><button id="lookup" type="button">CONSULTAR</button></div><div id="taxonResult" role="status"></div><p>Consulta independiente del nombre aportado; no identifica la foto ni verifica presencia local.</p></section><section><h2>04 / MOTORES Y EVIDENCIA</h2><p>Comparación geométrica local activa. SAM 3 y DINOv3: autorización informada; descarga, pesos e inferencia no verificados. No se publica un clasificador falso.</p><p><a href="methodology.md">Referencias, licencias y límites</a> · <a href="https://carlosvargasm.github.io/DeltaX-Biodiversity/">BIODIVERSITY</a></p></section></div>
+</main>
+</body>
+</html>

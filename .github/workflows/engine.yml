@@ -1,0 +1,16 @@
+name: Leaf engine verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s tests -v
+      - run: node --test tests/*.test.mjs
+      - run: node --check leaf.mjs && node --check taxonomy-ui.mjs
+      - run: node --input-type=module -e "import {taxonomy} from './taxonomy.mjs';let r=await taxonomy('Zea mays','Panamá');if(!r.match)throw Error('GBIF no match');console.log(r.match.name,r.count)"
