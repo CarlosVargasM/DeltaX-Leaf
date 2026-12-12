@@ -4,3 +4,4 @@
 - [Pl@ntNet API](https://my.plantnet.org/doc/api/identify): alternativa que requiere clave, autorización y consentimiento de envío de fotos; no integrada.
 - Motor anterior de silueta verde, IoU con cuatro rotaciones; similitud geométrica no es probabilidad taxonómica. Fotos procesadas localmente. Solo la consulta textual a GBIF usa red. Los datos sensibles no se publican.
 - [Estándar territorial DeltaX](https://github.com/CarlosVargasM/DeltaX-AgroEconomy/blob/main/docs/designs/territorial-standard.json): cuatro países, territorio declarado; faltan geometría oficial y contraste local.
+- [Field Vision / lentes Meta](wearables/README.md): prioridad Panamá; código de prueba Android y servidor, sin validación de hardware.
