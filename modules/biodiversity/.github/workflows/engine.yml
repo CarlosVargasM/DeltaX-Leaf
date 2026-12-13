@@ -1,0 +1,15 @@
+name: Biodiversity engine verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/*.test.mjs
+      - run: node --check terminal.mjs
+      - run: node --input-type=module -e "import {fetchOccurrences} from './gbif.mjs';for(const country of ['El Salvador','Perú','República Dominicana','Panamá']){const r=await fetchOccurrences({country,start:2024,end:2024});console.log(country,r.count,r.retrieved_at)}"

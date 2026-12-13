@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeltaX | Monitoreo de biodiversidad</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+<script type="module" src="gbif-ui.mjs"></script>
+</head>
+<body data-project="Biodiversity" data-columns="sitio,especie,individuos,latitud,longitud">
+<main>
+<header><img class="torogoz" src="torogoz.png" alt="Torogoz DeltaX"><div class="brand">Delta<span>X</span></div><h1>Monitoreo de biodiversidad</h1></header>
+<form>
+<p>Observaciones de campo con nombres científicos consistentes y coordenadas en grados decimales. Compara sitios con esfuerzo de muestreo equivalente.</p>
+<div class="controls">
+<label>País<select id="country"><option>El Salvador</option><option>República Dominicana</option><option>Perú</option><option>Panamá</option></select></label>
+<label>Archivo de campo<input type="file" id="file" accept=".csv,text/csv" required></label>
+<label>Referencia de la fuente (opcional)<input id="source-reference" maxlength="240"></label>
+<label>Fecha de los datos (opcional)<input type="date" id="source-date"></label>
+<button>Analizar</button>
+</div>
+<p>CSV UTF-8 separado por comas, con punto decimal. Encabezados <code>sitio,especie,individuos,latitud,longitud</code>.</p>
+</form>
+<section aria-label="Resultados">
+<output aria-live="polite">Selecciona un archivo para comenzar.</output>
+<div class="scroll"><table hidden><thead></thead><tbody></tbody></table></div>
+<p><button id="download" disabled>Exportar resultados CSV</button> <button id="receipt" disabled>Descargar ficha de trazabilidad</button></p>
+</section>
+<section aria-labelledby="gbif-title"><h2 id="gbif-title">Registros públicos de biodiversidad — GBIF</h2><p>Conteos nacionales de registros de presencia, no individuos. No se exponen ubicaciones precisas de especies.</p><div class="controls"><label>Desde<input id="gbif-start" type="number" value="2015" min="1800"></label><label>Hasta<input id="gbif-end" type="number" value="2025"></label><button type="button" id="gbif-query">Consultar GBIF</button><button type="button" id="gbif-export" disabled>Exportar</button></div><output id="gbif-status" aria-live="polite"></output></section>
+</main>
+</body>
+</html>
