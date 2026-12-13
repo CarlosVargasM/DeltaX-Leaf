@@ -1,0 +1,1 @@
+import {taxonomy} from '../taxonomy.mjs';import assert from 'node:assert/strict';const fetcher=async u=>({ok:true,json:async()=>u.includes('/match?')?{matchType:'EXACT',usageKey:42,scientificName:'Demo taxon'}:{count:12}});assert.equal((await taxonomy('Demo taxon','Panamá',fetcher)).count,12);
