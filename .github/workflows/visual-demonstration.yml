@@ -15,3 +15,41 @@ jobs:
         with:
           node-version: 22
       - run: node demonstrations/test.mjs && node --check demonstrations/app.mjs
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Desktop and mobile browser controls
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory . >/tmp/dx-demo.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/demonstrations/index.html >/dev/null && break; sleep 1; done
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const origin='http://127.0.0.1:8765';
+          const browser=await chromium.launch({headless:true});
+          const page=await browser.newPage({viewport:{width:1440,height:900}});
+          const errors=[];
+          page.on('pageerror',e=>errors.push(e.message));
+          page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400&&!r.url().endsWith('/favicon.ico'))errors.push(r.url()+': '+r.status())});
+          try {
+          await page.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
+          const response=await page.goto(origin+'/demonstrations/index.html');
+          assert.equal(response.status(),200);
+          assert.match(await page.title(),/DeltaX/);
+          
+
+          await page.route('https://api.gbif.org/v1/**',r=>r.fulfill({json:r.request().url().includes('/match?')?{matchType:'EXACT',usageKey:42,scientificName:'Demo taxon'}:{count:12}}));
+          await page.locator('#run').click();
+          await page.waitForFunction(()=>document.getElementById('result').textContent.includes('12'));
+          await page.setViewportSize({width:390,height:844});
+          await page.goto(origin+'/demonstrations/index.html');
+          assert.ok(await page.locator('main').isVisible());
+          await page.screenshot({path:'demo-mobile.png',fullPage:true});
+          assert.deepEqual(errors,[]);
+          } finally {await browser.close()}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-mobile
+          path: demo-mobile.png
+          if-no-files-found: ignore
