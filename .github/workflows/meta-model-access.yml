@@ -1,0 +1,39 @@
+name: Meta model access verification
+on:
+  push:
+    paths: ['.github/workflows/meta-model-access.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  access:
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install huggingface_hub
+      - run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi, hf_hub_download
+          from model_preflight import MODELS
+          token=os.environ.get('HF_TOKEN')
+          if not token: raise SystemExit('HF_TOKEN not configured; authorized private model access cannot be verified')
+          api=HfApi(token=token)
+          failed=[]
+          for key,repo in MODELS.items():
+              try:
+                  info=api.model_info(repo,files_metadata=True)
+                  hf_hub_download(repo,'config.json',revision=info.sha,token=token)
+                  weights=[x for x in info.siblings if x.rfilename.endswith('.safetensors')]
+                  if not weights: raise ValueError('No safetensors listed')
+                  from huggingface_hub import get_hf_file_metadata,hf_hub_url
+                  for w in weights:
+                      get_hf_file_metadata(hf_hub_url(repo,w.rfilename,revision=info.sha),token=token)
+                  print(key,info.sha,'weight files accessible:',len(weights))
+              except Exception as e:
+                  print(key,'access check failed:',type(e).__name__)
+                  failed.append(key)
+          if failed: raise SystemExit('Unavailable: '+','.join(failed))
+          PY
